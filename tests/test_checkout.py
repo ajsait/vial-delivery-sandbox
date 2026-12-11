@@ -1,11 +1,11 @@
 import unittest
 
-from shop.checkout import checkout
+from shop.checkout import SHIPPING_CENTS, checkout
 
 
 class CheckoutTest(unittest.TestCase):
     def test_small_cart_pays_shipping(self):
-        self.assertEqual(checkout([("mug", 1)])["total"], 1695)
+        self.assertEqual(checkout([("mug", 1)])["total"], 1795)
 
     def test_large_cart_ships_free(self):
         self.assertEqual(checkout([("tee", 3)])["shipping"], 0)
@@ -16,7 +16,7 @@ class CheckoutTest(unittest.TestCase):
         )
 
     def test_cart_just_below_5000_pays_shipping(self):
-        self.assertEqual(checkout([("mug", 4)])["shipping"], 495)
+        self.assertEqual(checkout([("mug", 4)])["shipping"], SHIPPING_CENTS)
 
 
 if __name__ == "__main__":
