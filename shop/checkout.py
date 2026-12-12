@@ -4,7 +4,10 @@ FREE_SHIPPING_FROM = 5000
 
 
 def checkout(cart, member=False):
-    """Price a cart of (sku, quantity) pairs. Returns amounts in cents."""
+    """Price a cart of (sku, quantity) pairs. Returns amounts in cents.
+
+    Members get a 10% discount on items (never shipping).
+    """
     items = sum(PRICES[sku] * qty for sku, qty in cart)
     shipping = 0 if items > FREE_SHIPPING_FROM else SHIPPING_CENTS
     # 10% of items only (never shipping), in integer cents, rounded half up.
