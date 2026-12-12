@@ -10,10 +10,11 @@ class CheckoutTest(unittest.TestCase):
     def test_large_cart_ships_free(self):
         self.assertEqual(checkout([("tee", 3)])["shipping"], 0)
 
-    def test_non_member_has_no_discount(self):
-        r = checkout([("mug", 1)])
-        self.assertEqual(r["discount"], 0)
-        self.assertEqual(r["total"], 1695)
+    def test_non_member_response_is_unchanged(self):
+        self.assertEqual(
+            checkout([("mug", 1)]),
+            {"items": 1200, "shipping": 495, "total": 1695},
+        )
 
 
 class MemberTest(unittest.TestCase):
