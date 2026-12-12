@@ -5,7 +5,10 @@ MEMBER_DISCOUNT_PERCENT = 10
 
 
 def checkout(cart, member=False):
-    """Price a cart of (sku, quantity) pairs. Returns amounts in cents."""
+    """Price a cart of (sku, quantity) pairs. Returns amounts in cents.
+
+    With member=True, items (not shipping) get MEMBER_DISCOUNT_PERCENT off.
+    """
     items = sum(PRICES[sku] * qty for sku, qty in cart)
     shipping = 0 if items > FREE_SHIPPING_FROM else SHIPPING_CENTS
     # Members get 10% off items only (never shipping); integer cents, half-up.
