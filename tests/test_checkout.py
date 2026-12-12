@@ -22,10 +22,11 @@ class MemberTest(unittest.TestCase):
         for key in ("items", "shipping", "discount", "total"):
             self.assertIs(type(r[key]), int, key)
 
-    def test_member_discount_with_free_shipping(self):
-        # 3 tees = 7500 items, ships free; 10% off = 750.
-        r = checkout([("tee", 3)], member=True)
-        self.assertEqual((r["shipping"], r["discount"], r["total"]), (0, 750, 6750))
+    def test_free_shipping_threshold_uses_pre_discount_items(self):
+        # mug + 4 posters = 5200 items (over the 5000 threshold, ships free);
+        # 10% off = 520, so the discounted 4680 would not qualify on its own.
+        r = checkout([("mug", 1), ("poster", 4)], member=True)
+        self.assertEqual((r["shipping"], r["discount"], r["total"]), (0, 520, 4680))
 
     def test_non_member_gets_no_discount(self):
         r = checkout([("mug", 1)])
