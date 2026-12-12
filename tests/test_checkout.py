@@ -1,5 +1,7 @@
 import unittest
+from unittest import mock
 
+from shop import checkout as checkout_module
 from shop.checkout import checkout
 
 
@@ -13,8 +15,9 @@ class CheckoutTest(unittest.TestCase):
     def test_cart_of_exactly_5000_ships_free(self):
         self.assertEqual(checkout([("tee", 2)]), {"items": 5000, "shipping": 0, "total": 5000})
 
-    def test_cart_below_5000_pays_shipping(self):
-        self.assertEqual(checkout([("tee", 1), ("mug", 2)])["shipping"], 495)
+    def test_cart_of_4999_pays_shipping(self):
+        with mock.patch.dict(checkout_module.PRICES, {"odd": 4999}):
+            self.assertEqual(checkout([("odd", 1)])["shipping"], 495)
 
 
 if __name__ == "__main__":
