@@ -29,6 +29,14 @@ class MemberTest(unittest.TestCase):
         with mock.patch.dict(PRICES, {"odd": 2201}):
             self.assertEqual(checkout([("odd", 1)], member=True)["discount"], 330)
 
+    def test_member_discount_floors_rather_than_rounds(self):
+        with mock.patch.dict(PRICES, {"odd": 2204}):
+            self.assertEqual(checkout([("odd", 1)], member=True)["discount"], 330)
+
+    def test_threshold_counts_products_not_shipping(self):
+        with mock.patch.dict(PRICES, {"odd": 1999}):
+            self.assertEqual(checkout([("odd", 1)], member=True)["discount"], 0)
+
     def test_non_member_gets_no_discount(self):
         self.assertEqual(checkout([("tee", 3)])["discount"], 0)
 
