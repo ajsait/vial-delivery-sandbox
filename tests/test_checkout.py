@@ -59,6 +59,11 @@ class BundleDiscountTest(unittest.TestCase):
                     },
                 )
 
+    def test_bundle_detected_when_cart_is_an_iterator(self):
+        result = checkout(iter([("mug", 1), ("tee", 1)]))
+        self.assertEqual(result["discount"], 300)
+        self.assertEqual(result["total"], 3895)
+
     def test_zero_quantity_does_not_count_toward_bundle(self):
         self.assertEqual(checkout([("mug", 1), ("tee", 0)])["discount"], 0)
 

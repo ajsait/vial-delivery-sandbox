@@ -12,9 +12,13 @@ def checkout(cart):
     on it. A cart with at least one mug and one tee gets a bundle discount,
     applied once per cart.
     """
-    items = sum(PRICES[sku] * qty for sku, qty in cart)
+    items = 0
+    present = set()
+    for sku, qty in cart:
+        items += PRICES[sku] * qty
+        if qty >= 1:
+            present.add(sku)
     shipping = 0 if items > FREE_SHIPPING_FROM else SHIPPING_CENTS
-    present = {sku for sku, qty in cart if qty >= 1}
     discount = BUNDLE_DISCOUNT_CENTS if BUNDLE_SKUS <= present else 0
     return {
         "items": items,
