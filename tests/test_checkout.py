@@ -1,4 +1,5 @@
 import unittest
+from unittest import mock
 
 from shop.checkout import checkout
 
@@ -9,10 +10,6 @@ class CheckoutTest(unittest.TestCase):
 
     def test_large_cart_ships_free(self):
         self.assertEqual(checkout([("tee", 3)])["shipping"], 0)
-
-
-if __name__ == "__main__":
-    unittest.main()
 
 
 class MemberTest(unittest.TestCase):
@@ -32,3 +29,13 @@ class MemberTest(unittest.TestCase):
         r = checkout([("mug", 1)])
         self.assertEqual(r["discount"], 0)
         self.assertEqual(r["total"], 1695)
+
+    def test_member_discount_rounds_half_up_to_the_cent(self):
+        with mock.patch.dict("shop.checkout.PRICES", {"pin": 105}):
+            r = checkout([("pin", 1)], member=True)
+        self.assertEqual(r["discount"], 11)
+        self.assertEqual(r["total"], 105 + 495 - 11)
+
+
+if __name__ == "__main__":
+    unittest.main()
