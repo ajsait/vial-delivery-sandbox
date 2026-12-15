@@ -24,8 +24,7 @@ class MemberTest(unittest.TestCase):
         self.assertIs(type(r["total"]), int)
 
     def test_non_member_has_no_discount(self):
-        r = checkout([("mug", 1)])
-        self.assertEqual((r["discount"], r["total"]), (0, 1695))
+        self.assertEqual(checkout([("mug", 1)]), {"items": 1200, "shipping": 495, "total": 1695})
 
 
 if __name__ == "__main__":
