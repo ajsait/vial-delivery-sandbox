@@ -4,6 +4,10 @@ from shop.checkout import checkout
 
 
 class CheckoutTest(unittest.TestCase):
+    def test_cart_at_free_shipping_threshold_ships_free(self):
+        result = checkout([("tee", 2)])
+        self.assertEqual(result["shipping"], 0)
+
     def test_small_cart_pays_shipping(self):
         self.assertEqual(checkout([("mug", 1)])["total"], 1695)
 
