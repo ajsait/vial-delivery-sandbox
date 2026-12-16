@@ -44,6 +44,11 @@ class BundleDiscountTest(unittest.TestCase):
             result, {"items": 5100, "shipping": 0, "discount": 300, "total": 4800}
         )
 
+    def test_accepts_one_shot_iterator(self):
+        result = checkout(iter([("mug", 1), ("tee", 1)]))
+        self.assertEqual(result["discount"], 300)
+        self.assertEqual(result["total"], 3895)
+
     def test_zero_quantity_does_not_count(self):
         result = checkout([("mug", 1), ("tee", 0)])
         self.assertEqual(result["discount"], 0)
