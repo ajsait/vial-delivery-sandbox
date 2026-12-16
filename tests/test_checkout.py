@@ -40,7 +40,7 @@ class BundleDiscountTest(unittest.TestCase):
         )
 
     def test_shipping_uses_items_before_discount(self):
-        # No cart reaches 5001..5300 at current prices, so move the threshold
+        # No bundle cart reaches 5001..5300 at current prices, so move the threshold
         # to where items (5700) and items - discount (5400) fall either side.
         with mock.patch("shop.checkout.FREE_SHIPPING_FROM", 5500):
             result = checkout([("mug", 1), ("tee", 1), ("poster", 2)])
