@@ -38,6 +38,11 @@ class MemberTest(unittest.TestCase):
             result = checkout([("test-item", 1)], member=True)
         self.assertEqual(result["discount"], 300)
 
+    def test_member_keeps_free_shipping_after_discount(self):
+        result = checkout([("mug", 1), ("poster", 4)], member=True)
+        self.assertEqual(result["shipping"], 0)
+        self.assertEqual(result["total"], 4420)
+
 
 if __name__ == "__main__":
     unittest.main()
