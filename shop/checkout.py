@@ -1,3 +1,6 @@
+from collections import Counter
+
+
 PRICES = {"mug": 1200, "tee": 2500, "poster": 1000}
 SHIPPING_CENTS = 495
 FREE_SHIPPING_FROM = 5000
@@ -7,14 +10,14 @@ BUNDLE_DISCOUNT_CENTS = 300
 def checkout(cart):
     """Price a cart of (sku, quantity) pairs. Returns amounts in cents."""
     items = 0
-    qualifying_skus = set()
+    quantities = Counter()
     for sku, qty in cart:
         items += PRICES[sku] * qty
-        if qty >= 1:
-            qualifying_skus.add(sku)
+        quantities[sku] += qty
 
     shipping = 0 if items > FREE_SHIPPING_FROM else SHIPPING_CENTS
-    discount = BUNDLE_DISCOUNT_CENTS if {"mug", "tee"} <= qualifying_skus else 0
+    has_bundle = quantities["mug"] >= 1 and quantities["tee"] >= 1
+    discount = BUNDLE_DISCOUNT_CENTS if has_bundle else 0
     return {
         "items": items,
         "shipping": shipping,

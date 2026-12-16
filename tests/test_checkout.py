@@ -31,6 +31,7 @@ class CheckoutTest(unittest.TestCase):
             ([("tee", 1)], 2500, 2995),
             ([("mug", 1), ("tee", 0)], 1200, 1695),
             ([("tee", 1), ("mug", 0)], 2500, 2995),
+            ([("mug", 1), ("mug", -1), ("tee", 1)], 2500, 2995),
         ]
         for cart, items, total in cases:
             with self.subTest(cart=cart):
