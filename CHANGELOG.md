@@ -1,4 +1,4 @@
 # Changelog
 
 - Initial checkout pricing.
-- Restore free shipping from 5000 cents: revert the unapproved 4000-cent threshold and its 4500-cent test.
+- Restore the original 5000-cent free-shipping threshold: revert the unapproved 4000-cent threshold and its 4500-cent test.
