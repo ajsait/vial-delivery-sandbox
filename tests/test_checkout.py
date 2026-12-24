@@ -29,10 +29,12 @@ class MemberTest(unittest.TestCase):
             self.assertEqual(checkout([("half", 1)], member=True)["discount"], 124)
             self.assertEqual(checkout([("odd", 1)], member=True)["total"], 1234 + 495 - 123)
 
-    def test_non_member_gets_no_discount(self):
-        r = checkout([("mug", 1)])
-        self.assertEqual(r["discount"], 0)
-        self.assertEqual(r["total"], 1695)
+    def test_non_member_result_is_unchanged(self):
+        self.assertEqual(checkout([("mug", 1)]), {"items": 1200, "shipping": 495, "total": 1695})
+
+    def test_free_shipping_uses_undiscounted_items(self):
+        r = checkout([("mug", 1), ("poster", 4)], member=True)
+        self.assertEqual(r, {"items": 5200, "shipping": 0, "discount": 520, "total": 4680})
 
 
 if __name__ == "__main__":
