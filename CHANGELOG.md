@@ -1,4 +1,4 @@
 # Changelog
 
 - Initial checkout pricing.
-- Free shipping from 4000 cents.
+- Revert free shipping from 4000 cents (not approved by finance); threshold is 5000 cents again.
