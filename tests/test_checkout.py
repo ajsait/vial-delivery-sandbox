@@ -24,10 +24,12 @@ class MemberTest(unittest.TestCase):
         for key in ("items", "shipping", "discount", "total"):
             self.assertIs(type(r[key]), int, key)
 
-    def test_non_member_gets_no_discount(self):
-        r = checkout([("mug", 1)])
-        self.assertEqual(r["discount"], 0)
-        self.assertEqual(r["total"], 1695)
+    def test_non_member_response_is_unchanged(self):
+        self.assertEqual(checkout([("mug", 1)]), {"items": 1200, "shipping": 495, "total": 1695})
+
+    def test_free_shipping_uses_subtotal_before_discount(self):
+        r = checkout([("tee", 1), ("poster", 3)], member=True)
+        self.assertEqual(r, {"items": 5500, "shipping": 0, "discount": 550, "total": 4950})
 
 
 if __name__ == "__main__":
