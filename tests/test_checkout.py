@@ -20,3 +20,15 @@ class MemberTest(unittest.TestCase):
         r = checkout([("mug", 1)], member=True)
         self.assertEqual(r["discount"], 120)
         self.assertEqual(r["total"], 1575)
+
+    def test_member_amounts_are_integer_cents(self):
+        r = checkout([("mug", 1), ("tee", 1)], member=True)
+        for key in ("items", "shipping", "discount", "total"):
+            self.assertIs(type(r[key]), int, key)
+        self.assertEqual(r["discount"], 370)
+        self.assertEqual(r["total"], 3825)
+
+    def test_non_member_pays_full_price(self):
+        r = checkout([("mug", 1)])
+        self.assertEqual(r["discount"], 0)
+        self.assertEqual(r["total"], 1695)
