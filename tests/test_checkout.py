@@ -1,6 +1,7 @@
 import unittest
+from unittest.mock import patch
 
-from shop.checkout import checkout
+from shop.checkout import PRICES, checkout
 
 
 class CheckoutTest(unittest.TestCase):
@@ -17,6 +18,23 @@ if __name__ == "__main__":
 
 class MemberTest(unittest.TestCase):
     def test_member_discount(self):
-        self.assertEqual(checkout([("tee", 3)], member=True)["discount"], 750)
-        self.assertEqual(checkout([("tee", 3)], member=True)["total"], 6750)
+        self.assertEqual(checkout([("tee", 3)], member=True)["discount"], 1125)
+        self.assertEqual(checkout([("tee", 3)], member=True)["total"], 6375)
         self.assertEqual(checkout([("tee", 3)])["discount"], 0)
+
+    def test_member_discount_starts_at_2000(self):
+        at_threshold = checkout([("poster", 2)], member=True)
+        self.assertEqual(at_threshold["discount"], 300)
+        self.assertEqual(at_threshold["total"], 2195)
+        with patch.dict(PRICES, {"pin": 1999}):
+            self.assertEqual(checkout([("pin", 1)], member=True)["discount"], 0)
+
+    def test_member_pays_full_price_below_threshold(self):
+        result = checkout([("mug", 1)], member=True)
+        self.assertEqual(result["discount"], 0)
+        self.assertEqual(result["total"], 1695)
+
+    def test_member_discount_rounds_down(self):
+        with patch.dict(PRICES, {"pin": 2001, "pen": 2005}):
+            self.assertEqual(checkout([("pin", 1)], member=True)["discount"], 300)
+            self.assertEqual(checkout([("pen", 1)], member=True)["discount"], 300)
