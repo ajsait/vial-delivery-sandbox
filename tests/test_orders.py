@@ -34,6 +34,14 @@ class SaveOrderTest(unittest.TestCase):
         self.assertTrue(after.startswith(before))
         self.assertEqual([json.loads(l) for l in after.splitlines()], [first, second])
 
+    def test_starts_a_new_line_after_an_unterminated_one(self):
+        first, second = checkout([("mug", 1)]), checkout([("tee", 3)])
+        with open(self.path, "w", encoding="utf-8") as f:
+            f.write(json.dumps(first))
+        save_order(second, self.path)
+        lines = self.read().splitlines()
+        self.assertEqual(lines, [json.dumps(first), json.dumps(second)])
+
 
 if __name__ == "__main__":
     unittest.main()
