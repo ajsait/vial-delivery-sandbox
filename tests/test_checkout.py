@@ -24,5 +24,8 @@ class BulkTest(unittest.TestCase):
         self.assertEqual(priced["bulk_discount"], 360)
         self.assertEqual(priced["total"], 3735)
 
+    def test_bulk_discount_applies_to_a_one_shot_iterator(self):
+        self.assertEqual(checkout(iter([("mug", 3)])), checkout([("mug", 3)]))
+
     def test_two_of_an_item_get_no_bulk_discount(self):
         self.assertEqual(checkout([("mug", 2)])["bulk_discount"], 0)
